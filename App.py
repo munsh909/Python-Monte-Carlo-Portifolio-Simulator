@@ -7,18 +7,18 @@ from scipy import stats
 
 st.set_page_config(page_title="Portfolio Simulation", layout="wide", initial_sidebar_state="expanded")
 
-st.title("🔬 Multivariate Stochastic Portfolio Simulation")
+st.title("Multivariate Stochastic Portfolio Simulation")
 st.markdown("Monte Carlo analysis of multi-asset portfolios with correlated returns")
 
 with st.sidebar:
-    st.header("⚙️ Configuration")
+    st.header("Configuration")
     
     num_assets = st.slider("Number of Assets", min_value=2, max_value=20, value=5, step=1)
     num_steps = st.slider("Time Steps (Trading Days)", min_value=50, max_value=1000, value=252, step=50)
     num_mc = st.slider("Monte Carlo Paths", min_value=100, max_value=10000, value=1000, step=100)
     initial_value = st.number_input("Initial Value ($)", min_value=1000, max_value=10000000, value=100000, step=10000)
     
-    run_button = st.button("🚀 Run Simulation", type="primary", use_container_width=True)
+    run_button = st.button("Run Simulation", type="primary", use_container_width=True)
 
 def generate_covariance_matrix(d):
     A = np.random.randn(d, d) * 0.3
